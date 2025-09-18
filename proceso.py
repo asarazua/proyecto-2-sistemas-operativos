@@ -1,17 +1,17 @@
+import itertools
+
+# ---------- Modelo Proceso ----------
 class Proceso:
-    def __init__(self, pid, nombre, tiempo_cpu, llegada, quantum=0):
-        self.pid = pid  # identificador único
-        self.nombre = nombre  # etiqueta (ej. "p1")
-        self.tiempo_cpu = tiempo_cpu  # tiempo total requerido
-        self.restante = tiempo_cpu  # tiempo restante por ejecutar
-        self.llegada = llegada  # instante de llegada
-        self.quantum = quantum  # quantum asignado (si aplica)
-        self.estado = 'Nuevo'  # estado inicial
+    """Representa un proceso del sistema."""
+    _id_counter = itertools.count(1)
 
-    def cambiar_estado(self, nuevo_estado):
-        self.estado = nuevo_estado
+    def __init__(self, nombre, tiempo_cpu, llegada, quantum=0):
+        self.pid = next(self._id_counter)     # PID autogenerado
+        self.nombre = str(nombre)
+        self.tiempo_cpu = int(tiempo_cpu)     # tiempo total requerido (unidades)
+        self.restante = int(tiempo_cpu)       # unidades restantes por ejecutar
+        self.llegada = int(llegada)           # instante de llegada (unidad)
+        self.quantum = int(quantum)           # campo informativo (si aplica)
 
-    def __str__(self):
-        return (f"PID: {self.pid}, Nombre: {self.nombre}, Estado: {self.estado}, "
-                f"Tiempo CPU: {self.tiempo_cpu}, Restante: {self.restante}, "
-                f"Llegada:{self.llegada}, Quantum: {self.quantum}")
+    def __repr__(self):
+        return f"P{self.pid}({self.nombre}, t={self.tiempo_cpu}, l={self.llegada})"
